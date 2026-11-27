@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secq-copilot"
+version = "0.1.0"
+description = "Offline, deterministic security questionnaire copilot with exact source citations"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dependencies = ["openpyxl>=3.1,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+secq-copilot = "secq_copilot.cli:main"
+
+[tool.setuptools]
+packages = ["secq_copilot"]
+
+# Ship the synthetic demo pack and documentation inside the wheel/sdist so a
+# pip-installed copy is self-contained.  Assets land under
+# <sys.prefix>/share/secq-copilot/ and are also regenerable with
+# `secq-copilot fixtures --out DIR` (the generator itself is in the package).
+[tool.setuptools.data-files]
+"share/secq-copilot/fixtures" = ["fixtures/*.xlsx", "fixtures/*.csv"]
+"share/secq-copilot/fixtures/policies" = ["fixtures/policies/*.md"]
+"share/secq-copilot" = ["README.md", "LICENSE", "LAUNCH_KIT_DRAFT.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+# openpyxl keeps an auxiliary ZipFile handle whose destructor logs a benign
+# "I/O operation on closed file" at GC time; assertions already cover the I/O.
+filterwarnings = [
+    "ignore:Exception ignored in.*ZipFile:pytest.PytestUnraisableExceptionWarning",
+]
