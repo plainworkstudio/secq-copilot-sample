@@ -61,6 +61,7 @@ answered from `Encryption in Transit`, not `Encryption at Rest`.
 ## Full toolkit
 
 The full offline toolkit (sample pack, CLI, tests and documentation) is sold as a
-downloadable toolkit by Plainwork Studio. **No purchase is required to use this
-sample.** Questions: open an issue on `plainworkstudio/secq-copilot-sample` or
+downloadable toolkit by Plainwork Studio — see the product page at
+<https://payhip.com/b/JtZrF>. **No purchase is required to use this sample.**
+Questions: open an issue on `plainworkstudio/secq-copilot-sample` or
 email `plainworkstudio.hq@gmail.com`.
